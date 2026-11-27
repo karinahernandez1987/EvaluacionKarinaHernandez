@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de notas</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+
+    <h1>Formulario de notas</h1>
+
+    <form method="POST">
+        <label>Nota 1:</label>
+        <input type="number" name="nota1" min="10" max="70" value="{{ request.form.get('nota1', '') }}" required>
+
+        <label>Nota 2:</label>
+        <input type="number" name="nota2" min="10" max="70" value="{{ request.form.get('nota2', '') }}" required>
+
+        <label>Nota 3:</label>
+        <input type="number" name="nota3" min="10" max="70" value="{{ request.form.get('nota3', '') }}" required>
+
+        <label>Asistencia (%):</label>
+        <input type="number" name="asistencia" min="0" max="100" value="{{ request.form.get('asistencia', '') }}" required>
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    {% if estado %}
+        <p>El promedio de las notas es: {{ promedio }}</p>
+        <p>Tu estado es: {{ estado }}</p>
+    {% endif %}
+
+    <a href="/">Volver al menú</a>
+
+</body>
+</html>
